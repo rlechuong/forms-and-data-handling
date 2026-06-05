@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <% if (locals.searchResults) { %>
+      <ul>
+        <% searchResults.forEach(searchResult => { %>
+          <li>
+            ID: <%= searchResult.id %>, Name: <%= searchResult.firstName %> <%= searchResult.lastName %>,
+            Email: <%= searchResult.email %>, Age: <%= searchResult.age ?? "N/A" %>, Bio: <%= searchResult.bio ?? "N/A" %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <a href="/">Back To Home</a>
+  </body>
+</html>
